@@ -1,0 +1,9 @@
+export const WORD = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main';
+export const WORD_STRICT = 'http://purl.oclc.org/ooxml/wordprocessingml/main';
+export const CONTENT_TYPES = 'http://schemas.openxmlformats.org/package/2006/content-types';
+export const RELATIONSHIPS = 'http://schemas.openxmlformats.org/package/2006/relationships';
+export const OFFICE = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/';
+export const OFFICE_STRICT = 'http://purl.oclc.org/ooxml/officeDocument/relationships/';
+export const MAIN = 'word/document.xml';
+export const MAIN_TYPE = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml';
+export const RELS_TYPE = 'application/vnd.openxmlformats-package.relationships+xml';

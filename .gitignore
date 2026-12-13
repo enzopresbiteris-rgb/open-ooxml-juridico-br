@@ -1,0 +1,10 @@
+node_modules/
+coverage/
+*.docx
+*.tgz
+*.log
+.env
+.env.*
+__pycache__/
+*.pyc
+.pytest_cache/

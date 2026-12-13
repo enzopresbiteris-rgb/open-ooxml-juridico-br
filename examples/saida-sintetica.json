@@ -1,0 +1,71 @@
+{
+  "file": "amostra-sintetica.docx",
+  "approved": false,
+  "profile": "sobrio-br",
+  "profileHash": "289d537c8d6101dbac15fd53df2ccb8b8fe20b760a4ecc5fff4fb6e156b8cfba",
+  "conformance": "transitional",
+  "errors": 2,
+  "warnings": 0,
+  "rules": [
+    {
+      "id": "ooxml-structure",
+      "status": "passed",
+      "count": 0,
+      "findings": []
+    },
+    {
+      "id": "no-ai-dashes",
+      "status": "passed",
+      "count": 0,
+      "findings": []
+    },
+    {
+      "id": "no-markdown-leak",
+      "status": "failed",
+      "count": 1,
+      "findings": [
+        {
+          "code": "markdown-link",
+          "part": "word/document.xml",
+          "paragraph": 2,
+          "message": "Sintaxe de link Markdown detectada."
+        }
+      ]
+    },
+    {
+      "id": "no-placeholders",
+      "status": "passed",
+      "count": 0,
+      "findings": []
+    },
+    {
+      "id": "monochrome-palette",
+      "status": "passed",
+      "count": 0,
+      "findings": []
+    },
+    {
+      "id": "typography-margins",
+      "status": "failed",
+      "count": 1,
+      "findings": [
+        {
+          "code": "margin-mismatch",
+          "part": "word/document.xml",
+          "section": 1,
+          "property": "left",
+          "expected": 850,
+          "actual": 900,
+          "unit": "twip",
+          "message": "Margem ausente, inválida ou fora da tolerância."
+        }
+      ]
+    },
+    {
+      "id": "oab-ethics-text",
+      "status": "passed",
+      "count": 0,
+      "findings": []
+    }
+  ]
+}

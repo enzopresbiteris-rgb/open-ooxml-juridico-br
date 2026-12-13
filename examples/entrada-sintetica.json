@@ -1,0 +1,7 @@
+{
+  "paragraphs": [
+    "Manifestação fictícia para testar a revisão de um documento.",
+    "Referência para revisão: [guia](https://example.invalid/guia(a) \"Título fictício\")."
+  ],
+  "marginTwips": { "left": 900 }
+}

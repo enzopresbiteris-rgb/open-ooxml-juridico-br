@@ -1,0 +1,8 @@
+{
+  "rules": {
+    "no-markdown-leak": "warn"
+  },
+  "typography": {
+    "marginTwips": { "left": 900 }
+  }
+}

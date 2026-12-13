@@ -1,0 +1,16 @@
+{
+  "rules": {
+    "no-ai-dashes": "error",
+    "no-markdown-leak": "error",
+    "no-placeholders": "error",
+    "monochrome-palette": "error",
+    "typography-margins": "error",
+    "oab-ethics-text": "error"
+  },
+  "typography": {
+    "font": "Arial",
+    "fontSizePt": 12,
+    "marginTwips": 850,
+    "toleranceTwips": 10
+  }
+}
