@@ -92,6 +92,12 @@ test('check retorna 2 por configuração inválida ou desconhecida', t => {
   assert.equal(cli('check', file, '--profile', 'desconhecido').status, 2);
   writeFileSync(config, '{"rules":{"no-placeholders":"invalid"}}');
   assert.equal(cli('check', file, '--config', config).status, 2);
+
+  writeFileSync(config, Buffer.from([0xff, 0xfe]));
+  assert.equal(cli('check', file, '--config', config).status, 2);
+
+  writeFileSync(config, Buffer.alloc(1024 * 1024 + 64, 0x20));
+  assert.equal(cli('check', file, '--config', config).status, 2);
 });
 
 test('check distingue opção inválida e ajuda', () => {

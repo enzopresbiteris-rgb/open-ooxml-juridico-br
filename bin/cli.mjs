@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { readFile, readdir, writeFile } from 'node:fs/promises';
+import { open, readdir, writeFile } from 'node:fs/promises';
 import { basename, extname, join } from 'node:path';
 import { buildDocx } from '../src/docx-builder.mjs';
 import { createProfile, PROFILE } from '../src/rules.mjs';
@@ -72,6 +72,34 @@ function asText(report) {
   return lines.join('\n');
 }
 
+const MAX_CONFIG_BYTES = 1024 * 1024;
+const CONFIG_UTF8 = new TextDecoder('utf-8', { fatal: true });
+
+async function readConfigFile(configPath) {
+  const handle = await open(configPath, 'r');
+  try {
+    const stats = await handle.stat();
+    if (!stats.isFile() || stats.size > MAX_CONFIG_BYTES) {
+      throw new Error('Configuração inválida ou acima do limite.');
+    }
+    const chunks = [];
+    let total = 0;
+    while (true) {
+      const buffer = Buffer.allocUnsafe(65536);
+      const { bytesRead } = await handle.read(buffer, 0, buffer.length, null);
+      if (bytesRead === 0) break;
+      total += bytesRead;
+      if (total > MAX_CONFIG_BYTES) {
+        throw new Error('Configuração acima do limite.');
+      }
+      chunks.push(bytesRead === buffer.length ? buffer : buffer.subarray(0, bytesRead));
+    }
+    return CONFIG_UTF8.decode(Buffer.concat(chunks, total)).replace(/^\ufeff/u, '');
+  } finally {
+    await handle.close();
+  }
+}
+
 async function check(path, profile) {
   return { file: basename(path), ...await validateFile(path, { profile }) };
 }
@@ -105,7 +133,7 @@ async function run(args) {
   let override;
   if (config) {
     try {
-      override = JSON.parse((await readFile(config, 'utf8')).replace(/^\ufeff/u, ''));
+      override = JSON.parse(await readConfigFile(config));
     } catch {
       console.error('Não foi possível ler a configuração JSON.');
       return 2;
